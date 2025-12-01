@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Conversor de Temperatura</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: rgb(191, 138, 235); }
+        .error { color: red; font-weight: bold; }
+        .resultado { margin-top: 20px; padding: 10px; background: #6d55b0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <h2>Conversor de Grados Celsius</h2>
+    <label for="celsiusInput">Ingresa temperatura (°C):</label>
+    <input type="text" id="celsiusInput" placeholder="Ej: 45">
+    <button onclick="realizarConversion()">Convertir</button>
+    
+    <div id="mensajeError" class="error"></div>
+    <div id="resultado" class="resultado" style="display:none;"></div>
+
+    <script>
+        function realizarConversion() {
+            // 1. Obtener elementos del DOM
+            const inputVal = document.getElementById("celsiusInput").value;
+            const errorDiv = document.getElementById("mensajeError");
+            const resultadoDiv = document.getElementById("resultado");
+
+            // 2. Limpiar mensajes previos
+            errorDiv.textContent = "";
+            resultadoDiv.style.display = "none";
+
+            // 3. Validación de tipo Number
+            // Verificamos si está vacío o si isNaN devuelve true (no es un número)
+            if (inputVal.trim() === "" || isNaN(inputVal)) {
+                errorDiv.textContent = "Error: El dato ingresado no es un número válido. Por favor ingresa un valor numérico.";
+                // Borramos el input para solicitar de nuevo
+                document.getElementById("celsiusInput").value = ""; 
+                document.getElementById("celsiusInput").focus();
+                return;
+            }
+
+            // 4. Conversión y Cálculos
+            const celsius = Number(inputVal);
+            const fahrenheit = (celsius * 9/5) + 32;
+            const kelvin = celsius + 273.15;
+
+            // 5. Imprimir resultados en el DOM
+            resultadoDiv.style.display = "block";
+            resultadoDiv.innerHTML = `
+                <strong>Entrada:</strong> ${celsius}°C <br><br>
+                <strong>Salida:</strong><br>
+                Grados Kelvin: ${kelvin.toFixed(2)} <br>
+                Grados Fahrenheit: ${fahrenheit.toFixed(2)}
+            `;
+            
+            // También imprimimos en consola como pediste
+            console.log("--- Nuevo Cálculo ---");
+            console.log(`Grados Kelvin: ${kelvin.toFixed(2)}`);
+            console.log(`Grados Fahrenheit: ${fahrenheit.toFixed(2)}`);
+        }
+    </script>
+</body>
+</html>
